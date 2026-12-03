@@ -15,12 +15,15 @@ Every command config supports:
 - `additionalInstructions`
 - `promptTemplate` — optional, with placeholders
 
-**Choosing a model:** set `model` per provider. The default provider is **Gemini**, and the default model is **`gemini-3.6-flash`** — override it with `"model": { "GEMINI": "…" }` (or switch providers). Any current Claude model works too — Opus (4.6 / 4.7 / 4.8), Fable 5, Sonnet 4.6, Haiku 4.5. Aido sends no sampling `temperature` to Claude (recent models manage it internally and reject the parameter), so the latest models work out of the box.
+**Choosing a model:** set `model` per provider. The default provider is **Gemini**, and the default model is **`gemini-3.5-flash-lite`** — a **Flash-Lite** model that runs on Google's **free tier** (no billing account), so a fresh install gets **$0 reviews**. Override it with `"model": { "GEMINI": "…" }` (e.g. `gemini-3.8-flash` for more depth — still free-tier, but with a tighter daily quota), or switch providers. The **ChatGPT** (`gpt-6-luna`) and **Claude** (`claude-haiku-5-5`) defaults are current low-cost models, but neither vendor has a free tier — selecting those providers is an opt-in to paid usage. Any current Claude model works — Opus (4.6 / 4.7 / 4.8), Fable 5, Sonnet 4.6, Haiku 4.5 / 5.5. Aido sends no sampling `temperature` to Claude (recent models manage it internally and reject the parameter), so the latest models work out of the box.
 
-**Fallback model (`fallbackModel`):** if the primary model fails **transiently** (rate-limit / 5xx / overload) after its retries are exhausted, Aido tries a reliable **fallback model once** before giving up — so a busy primary degrades to a working run instead of failing. Gemini ships with a built-in fallback (`gemini-2.5-flash`); customize or add one for any provider with a `fallbackModel` map:
+**Fallback model (`fallbackModel`):** if the primary model fails **transiently** (rate-limit / 5xx / overload) after its retries are exhausted, Aido tries a reliable **fallback model once** before giving up — so a busy primary degrades to a working run instead of failing. Gemini ships with a built-in free-tier fallback (`gemini-3.1-flash-lite`); customize or add one for any provider with a `fallbackModel` map:
 
 ```jsonc
-{ "model": { "GEMINI": "gemini-3.6-flash" }, "fallbackModel": { "GEMINI": "gemini-2.5-flash" } }
+{
+  "model": { "GEMINI": "gemini-3.5-flash-lite" },
+  "fallbackModel": { "GEMINI": "gemini-3.1-flash-lite" },
+}
 ```
 
 Fallback only triggers on transient errors (a `4xx` like a bad key or model name fails immediately, since the fallback would fail the same way).
