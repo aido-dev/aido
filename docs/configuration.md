@@ -19,10 +19,10 @@ Every command config supports:
 
 **Fallback model (`fallbackModel`):** if the primary model fails **transiently** (rate-limit / 5xx / overload) after its retries are exhausted, Aido tries a reliable **fallback model once** before giving up — so a busy primary degrades to a working run instead of failing. Gemini ships with a built-in free-tier fallback (`gemini-3.1-flash-lite`); customize or add one for any provider with a `fallbackModel` map:
 
-```jsonc
+```json
 {
   "model": { "GEMINI": "gemini-3.5-flash-lite" },
-  "fallbackModel": { "GEMINI": "gemini-3.1-flash-lite" },
+  "fallbackModel": { "GEMINI": "gemini-3.1-flash-lite" }
 }
 ```
 
