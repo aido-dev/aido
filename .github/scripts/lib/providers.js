@@ -10,10 +10,17 @@
  * so callers get an actionable error instead of an empty comment.
  */
 
+// Default model per provider. Aido's out-of-the-box provider is GEMINI (see
+// aido-review.js), and its default is a **Flash-Lite** model that runs on
+// Google's **free tier** (no billing account) — so a fresh install gets $0 AI
+// reviews. The CHATGPT and CLAUDE defaults are current, low-cost models, but
+// neither vendor offers a free tier: selecting those providers is an explicit
+// opt-in to paid usage. (Model IDs churn fast — if a vendor retires one,
+// override it with a `model` map in config rather than waiting for a release.)
 const DEFAULT_MODELS = {
-  CHATGPT: 'gpt-4o-mini',
-  GEMINI: 'gemini-3.6-flash',
-  CLAUDE: 'claude-3-5-sonnet-latest',
+  CHATGPT: 'gpt-6-luna', // paid; replaces retired gpt-4o-mini (EOL 2027-01-14)
+  GEMINI: 'gemini-3.5-flash-lite', // free tier
+  CLAUDE: 'claude-haiku-5-5', // paid; cheapest current Claude
 };
 
 // Transient HTTP statuses worth retrying: rate limits and upstream/overload
@@ -162,7 +169,10 @@ async function generateWithClaude(prompt, { model, maxTokens = 2000, temperature
 // Only providers with a sensible sibling are listed; override via config
 // `fallbackModel` (a provider-keyed map) or the `fallbackModel` opt.
 const FALLBACK_MODELS = {
-  GEMINI: 'gemini-2.5-flash',
+  // A second free-tier Flash-Lite, distinct from the default — so a transient
+  // failure degrades to a working, still-$0 run (the old gemini-2.5-flash
+  // fallback is deprecated and now auto-routes to 3.5-flash-lite anyway).
+  GEMINI: 'gemini-3.1-flash-lite',
 };
 
 /**

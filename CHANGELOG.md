@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/) and uses Convent
 
 ---
 
+## [Unreleased]
+
+### ♻️ Changed
+
+- **Model defaults refreshed (free-by-default):** The out-of-the-box Gemini default is now **`gemini-3.5-flash-lite`** and the built-in Gemini fallback is **`gemini-3.1-flash-lite`** — both run on Google's **free tier**, so a fresh install gets **$0 AI reviews** (previous defaults `gemini-3.6-flash` / `gemini-2.5-flash`; the latter is now deprecated upstream). ChatGPT and Claude defaults were also refreshed to current models — **`gpt-6-luna`** (replaces `gpt-4o-mini`, retired upstream 2027-01-14) and **`claude-haiku-5-5`** (replaces the aging `claude-3-5-sonnet-latest`) — but neither vendor has a free tier, so those providers remain an opt-in to paid usage.
+
 ## [v1.6.9] - 2026-09-30
 
 ### ✨ New Features
